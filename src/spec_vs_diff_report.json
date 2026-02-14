@@ -1,0 +1,57 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T05:35:30.374Z",
+  "summary": "Diff adds a ValentineJourney multi-section frontend experience with story copy, card UI styling, floating-hearts canvas background, runaway NO buttons, YES celebration with progressive surprises, a final closing view with restart, plus optional shooting-stars and a music toggle hook. However, the required heart-pattern tile image is not evidenced as referenced/used, and the diff introduces Internet Identity/actor hooks not requested for this frontend-only experience.",
+  "missing_requirements": [
+    {
+      "id": "REQ-12",
+      "requirement": "Add generated static images to the frontend as local assets and reference them directly from the UI (do not serve images through the backend).",
+      "reason": "The meme image is referenced, but there is no evidence that the required seamless heart pattern tile image is referenced/used anywhere in the UI (and the diff summary does not show it being added under the required public assets path).",
+      "evidence": [
+        "frontend/src/features/valentine/components/YesCelebrationView.tsx",
+        "frontend/src/features/valentine/components/FloatingHeartsBackground.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Introduced Internet Identity authentication context/hooks and actor creation hooks even though the experience is specified as frontend-only and authentication is not required.",
+      "reason": "BuildRequest explicitly says not to add third-party authentication and that Internet Identity is only if authentication becomes necessary (it is not required here). These hooks are unrelated to the described Valentine journey UI flow in the diff.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/features/valentine/ValentineJourney.tsx",
+    "frontend/src/features/valentine/components/CelebrationSurprises.tsx",
+    "frontend/src/features/valentine/components/FinalClosingView.tsx",
+    "frontend/src/features/valentine/components/FloatingHeartsBackground.tsx",
+    "frontend/src/features/valentine/components/MainQuestionPanel.tsx",
+    "frontend/src/features/valentine/components/PrimaryActionButton.tsx",
+    "frontend/src/features/valentine/components/SectionTransition.tsx",
+    "frontend/src/features/valentine/components/ShootingStarsAccent.tsx",
+    "frontend/src/features/valentine/components/StorySectionCard.tsx",
+    "frontend/src/features/valentine/components/YesCelebrationView.tsx",
+    "frontend/src/features/valentine/content/storyCopy.ts",
+    "frontend/src/features/valentine/hooks/useAudioToggle.ts",
+    "frontend/src/features/valentine/hooks/usePrefersReducedMotion.ts",
+    "frontend/src/features/valentine/hooks/useRunawayNoButtons.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

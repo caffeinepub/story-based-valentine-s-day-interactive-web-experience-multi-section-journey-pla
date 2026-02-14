@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Create a single-file (HTML/CSS/JS only) multi-section, story-based interactive Valentine’s Day web experience with soft pastel design, gentle animations, and a playful final Valentine question flow.",
+  "architectural_notes": [
+    "Single HTML file with internal CSS and JS; no external frameworks; responsive and smooth on iPad Chrome; support both touch and hover interactions."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Cute romantic meme-style illustration with two adorable characters and hearts (valentine-meme.dim_900x600.png)\n- Seamless floating heart pattern tile, soft pastel pinks/whites (hearts-pattern-tile.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-self-contained-valentine-s-day-interactive-experience-in-the-frontend-that-reads-like-a-multi-page-section-story-not-a-one-screen-page-with-chapter-like-sections-the-user-progresses-through-before-the-final-valentine-question",
+      "title": "Create a single, self-contained Valentine’s Day interactive experience in the frontend that reads like a multi-page/section story (not a one-screen page), with chapter-like sections the user progresses through before the final Valentine question.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-specified-story-copy-structure-and-user-facing-text-in-english-including-headings-emotional-notes-and-playful-micro-text-for-each-section-matching-the-user-provided-examples-closely",
+      "title": "Implement the specified story copy structure and user-facing text in English, including headings, emotional notes, and playful micro-text for each section (matching the user-provided examples closely).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-the-requested-visual-design-soft-pink-white-palette-pastel-gradients-cozy-card-layouts-rounded-corners-20px-soft-shadows-centered-romantic-text-and-gentle-spacing-throughout",
+      "title": "Apply the requested visual design: soft pink + white palette, pastel gradients, cozy card layouts, rounded corners (20px+), soft shadows, centered romantic text, and gentle spacing throughout.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-animation-and-interaction-polish-across-the-journey-fade-transitions-between-sections-button-hover-tap-scaling-soft-glow-accents-and-a-continuous-floating-hearts-background-effect-that-remains-subtle-during-story-chapters",
+      "title": "Add animation and interaction polish across the journey: fade transitions between sections, button hover/tap scaling, soft glow accents, and a continuous floating-hearts background effect that remains subtle during story chapters.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-main-question-section-with-multiple-yes-buttons-clickable-and-multiple-no-buttons-present-but-never-clickable-with-the-specified-labels-and-subtext-guidance",
+      "title": "Implement the Main Question section with multiple YES buttons (clickable) and multiple NO buttons (present but never clickable) with the specified labels and subtext guidance.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-all-no-buttons-run-away-smoothly-they-move-to-random-positions-on-hover-desktop-and-on-tap-press-mobile-avoid-moving-off-screen-and-remain-unclickable-display-the-helper-joke-text-indicating-they-re-shy",
+      "title": "Make all NO buttons “run away” smoothly: they move to random positions on hover (desktop) and on tap/press (mobile), avoid moving off-screen, and remain unclickable; display the helper/joke text indicating they’re shy.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-clicking-any-yes-option-reveal-a-celebration-section-page-with-intensified-hearts-a-soft-background-glow-effect-a-pop-animation-a-cute-romantic-meme-gif-visual-static-asset-placeholder-allowed-and-the-specified-main-message-emotional-continuation",
+      "title": "On clicking any YES option, reveal a celebration section/page with: intensified hearts, a soft background glow effect, a pop animation, a cute romantic meme/GIF visual (static asset placeholder allowed), and the specified main message + emotional continuation.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-extra-surprise-layers-after-yes-1-mini-compliment-popup-2-cute-joke-card-and-3-memory-line-shown-sequentially-or-as-progressive-reveals-without-feeling-overwhelming",
+      "title": "Add the extra surprise layers after YES: (1) mini compliment popup, (2) cute joke card, and (3) memory line, shown sequentially or as progressive reveals without feeling overwhelming.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-warm-final-closing-section-that-ends-the-experience-with-the-requested-sentiment-and-a-clear-finish-state-optionally-offering-a-gentle-restart-action",
+      "title": "Implement a warm Final Closing section that ends the experience with the requested sentiment and a clear finish state (optionally offering a gentle “Restart” action).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-optional-enhancements-only-if-feasible-within-constraints-add-a-toggleable-soft-background-instrumental-music-track-off-by-default-a-gentle-typewriter-effect-for-selected-lines-and-one-subtle-shooting-stars-accent-effect-that-doesn-t-compete-with-hearts",
+      "title": "Optional enhancements (only if feasible within constraints): add a toggleable soft background instrumental music track (off by default), a gentle typewriter effect for selected lines, and one subtle “shooting stars” accent effect that doesn’t compete with hearts.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-experience-is-fully-responsive-and-smooth-on-ipad-chrome-with-both-touch-and-hover-support-and-keep-the-code-clean-and-readable-within-the-existing-project-structure-no-external-ui-animation-frameworks-added",
+      "title": "Ensure the experience is fully responsive and smooth on iPad Chrome with both touch and hover support, and keep the code clean and readable within the existing project structure (no external UI/animation frameworks added).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-images-to-the-frontend-as-local-assets-and-reference-them-directly-from-the-ui-do-not-serve-images-through-the-backend",
+      "title": "Add generated static images to the frontend as local assets and reference them directly from the UI (do not serve images through the backend).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build a multi-page/section scrolling Valentine’s Day interactive story (intro, appreciation, distance note, playful build-up, warning) with soft respectful tone, pastel pink/white theme, cozy card layouts, rounded corners, shadows, floating hearts background, and smooth fade transitions.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement final Valentine question page with multiple YES buttons (clickable) and multiple NO buttons that smoothly run away on hover and mobile tap, never becoming clickable; include playful helper/joke text.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "On YES click, reveal follow-up celebration content (new section/page) with intensified hearts, background glow, pop animation, romantic meme/GIF placeholder, plus multiple surprise layers (compliment popup, joke card, memory line) and a warm closing screen.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Optional enhancements: background instrumental music, typewriter text animation, name auto-insert, photo memory gallery, countdown timer, and shooting stars effect (if feasible within single-file/no-framework constraints).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Story-based Valentine’s Day interactive web experience (multi-section journey + playful YES/NO interaction)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

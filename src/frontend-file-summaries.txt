@@ -1,0 +1,20 @@
+{
+  "frontend/src/App.tsx": "Main app component that renders the ValentineJourney as the sole experience.",
+  "frontend/src/index.css": "Global styles with soft pink/white Valentine OKLCH color palette, custom animations (fadeIn, popIn, float, shootingStar), and utility classes for glows without problematic @apply directives.",
+  "frontend/tailwind.config.js": "Extended Tailwind configuration with Valentine-themed color tokens, larger border radius defaults, soft shadows, and custom font stack.",
+  "frontend/src/features/valentine/ValentineJourney.tsx": "Main journey orchestrator managing section progression (intro → friendship → distance → buildup → warning → question → celebration → closing), hearts intensity, audio toggle with Volume/VolumeX icons, and restart flow.",
+  "frontend/src/features/valentine/content/storyCopy.ts": "Centralized English copy for all story sections including headings, emotional lines, micro-text, button labels, and celebration messages.",
+  "frontend/src/features/valentine/components/StorySectionCard.tsx": "Reusable cozy card container with rounded corners, soft shadow, border with opacity, and fade-in animation for story sections.",
+  "frontend/src/features/valentine/components/PrimaryActionButton.tsx": "Consistently styled primary action button with hover/active scaling and variant support.",
+  "frontend/src/features/valentine/components/FloatingHeartsBackground.tsx": "Canvas-based floating hearts background with normal/intense modes, respects reduced motion preferences, and uses properly typed useRef with undefined initial value for animation frame tracking.",
+  "frontend/src/features/valentine/components/SectionTransition.tsx": "Lightweight wrapper applying fade-in animation when sections change.",
+  "frontend/src/features/valentine/components/MainQuestionPanel.tsx": "Valentine question section with 5 clickable YES buttons and 4 runaway NO buttons that reposition on hover/touch, using inline card styling.",
+  "frontend/src/features/valentine/hooks/useRunawayNoButtons.ts": "Hook managing NO button positions and runaway behavior within safe viewport bounds.",
+  "frontend/src/features/valentine/components/YesCelebrationView.tsx": "Celebration view with pop animation, meme image, intensified glow, and progressive surprise reveals using inline card styling.",
+  "frontend/src/features/valentine/components/CelebrationSurprises.tsx": "Progressive reveal of three surprise layers (compliment, joke, memory) with staggered timing and inline rounded card styling.",
+  "frontend/src/features/valentine/components/FinalClosingView.tsx": "Warm closing section with final messages and restart button using inline card styling.",
+  "frontend/src/features/valentine/components/ShootingStarsAccent.tsx": "Subtle shooting stars effect that appears periodically without competing with hearts.",
+  "frontend/src/features/valentine/hooks/usePrefersReducedMotion.ts": "Hook detecting user's reduced motion preference for accessibility.",
+  "frontend/src/features/valentine/hooks/useAudioToggle.ts": "Optional background music controller (off by default) respecting autoplay policies.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file as this Valentine experience is frontend-only with no backend data requirements."
+}

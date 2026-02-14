@@ -1,0 +1,277 @@
+{
+  "kind": "build_request",
+  "title": "Story-based Valentine’s Day interactive web experience (multi-section journey + playful YES/NO interaction)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single, self-contained Valentine’s Day interactive experience in the frontend that reads like a multi-page/section story (not a one-screen page), with chapter-like sections the user progresses through before the final Valentine question.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a deeply emotional, cute, playful, romantic, and story-based multi-page interactive Valentine’s Day web experience",
+          "The website should be slightly long — not one screen.",
+          "It should feel like scrolling or moving through different emotional chapters before reaching the final Valentine question."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The experience contains distinct sequential sections matching: Intro, Friendship Appreciation, Distance Note, Fun Build-Up, Warning, Main Question, YES Celebration, Final Closing.",
+        "Users can progress through sections via a clear primary button per section (e.g., “Continue ➜”, “Okay one more thing…”, etc.) and/or smooth scrolling with visible progression.",
+        "The overall tone is soft, respectful, innocent, caring, light-hearted, comforting, and friendly with a subtle hidden-crush vibe (no pressuring/awkward copy)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement the specified story copy structure and user-facing text in English, including headings, emotional notes, and playful micro-text for each section (matching the user-provided examples closely).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Use English for any user-facing text in the build request.",
+          "Page 1 — Sweet Surprise Intro 💌 ... Button: “Continue ➜”",
+          "Page 2 — Friendship Appreciation 🌼 ... “Even your ‘hmm’ replies feel premium 😌”",
+          "Page 3 — Distance Note 🌍 ... “Distance only affects maps… not connections.”",
+          "Page 4 — Fun Build-Up 😄 ... “I even practiced asking… 7 times 😭”",
+          "Page 5 — Warning Page ⚠️ (Cute) ... “But… the No buttons are shy.”",
+          "Main Question Page 💗 ... “Will You Be My Valentine?”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each section includes a cute heading, 1–3 short paragraphs/lines, and at least one playful micro-text line where specified.",
+        "Buttons match the requested labels (or extremely close variants if needed for layout) and are consistently styled.",
+        "Emoji characters (e.g., 💗🌸✨) render correctly across desktop and mobile."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Apply the requested visual design: soft pink + white palette, pastel gradients, cozy card layouts, rounded corners (20px+), soft shadows, centered romantic text, and gentle spacing throughout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Design Theme: • Soft Pink + White color palette • Pastel gradients • Cozy card layouts • Rounded corners (20px+) • Soft shadows",
+          "Typography: • Clean romantic fonts (system safe) • Bigger headings • Soft paragraph spacing • Center aligned emotional text"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All primary content is presented in card-like containers with 20px+ border radius and soft shadows.",
+        "Background uses soft pink/white pastel gradients; no harsh contrast or aggressive neon colors.",
+        "Typography uses system-safe fonts and clear hierarchy (large headings, comfortable line-height, centered emotional text)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add animation and interaction polish across the journey: fade transitions between sections, button hover/tap scaling, soft glow accents, and a continuous floating-hearts background effect that remains subtle during story chapters.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Animation Requirements • Fade transitions between pages • Floating hearts background • Button hover scaling • Pop result animation • Soft glow effects",
+          "Soft floating hearts animation continues."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigating between sections triggers a smooth fade (and/or slide+fade) transition without jarring jumps.",
+        "Primary buttons scale gently on hover (desktop) and on press (touch).",
+        "A floating hearts effect is visible behind the content across the experience and does not obscure readability."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement the Main Question section with multiple YES buttons (clickable) and multiple NO buttons (present but never clickable) with the specified labels and subtext guidance.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Main Question Page 💗",
+          "Buttons Layout: YES OPTIONS (Working & Clickable): • Yes ❤️ (Of course!) ... • Yes 💫 (Let’s make memories)",
+          "NO OPTIONS (Playful Escape): • No 🙂 • No 🙈 • No 😶 • No 🤭",
+          "Subtext: “Choose honestly… but carefully 😌”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The Main Question section shows the heading “Will You Be My Valentine?” and the subtext “Choose honestly… but carefully 😌”.",
+        "At least 5 distinct YES buttons and 4 distinct NO buttons are rendered with the requested emoji labels.",
+        "YES buttons are clickable and trigger the YES flow; NO buttons are visually present but never successfully clickable."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Make all NO buttons “run away” smoothly: they move to random positions on hover (desktop) and on tap/press (mobile), avoid moving off-screen, and remain unclickable; display the helper/joke text indicating they’re shy.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Behavior: • All No buttons must run away • Move smoothly on hover • Also move on mobile tap • Random positions • Never clickable",
+          "Add joke text: “Don’t worry… they’re just shy 😌”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hovering a NO button (desktop) triggers a smooth animated reposition.",
+        "Tapping/pressing a NO button (mobile/tablet) triggers the same runaway behavior.",
+        "NO buttons stay within the visible viewport bounds (with padding) and cannot be clicked to complete any “No” action.",
+        "A visible line reads (exactly or nearly): “Don’t worry… they’re just shy 😌”."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "On clicking any YES option, reveal a celebration section/page with: intensified hearts, a soft background glow effect, a pop animation, a cute romantic meme/GIF visual (static asset placeholder allowed), and the specified main message + emotional continuation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "On Clicking Any YES 💞 Open a new full section or page with: • Cute romantic meme or GIF • Soft pop animation • Floating hearts intensify • Background glow effect",
+          "Main Message: “Good choice ❤️ You just made me smile… a lot 😊”",
+          "Add emotional continuation: “Long distance… but still close in laughter.”",
+          "Add: “Thank you for being part of my days.”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking any YES button transitions into a distinct celebration view/section (not just a small toast).",
+        "Celebration view shows the main message and includes the long-distance line and “Thank you for being part of my days.”",
+        "Hearts animation intensity is visibly increased compared to earlier chapters and a soft glow is applied behind the content.",
+        "A meme/GIF area is displayed using a bundled static asset (or a clearly labeled placeholder image if final image isn’t available yet)."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add the extra surprise layers after YES: (1) mini compliment popup, (2) cute joke card, and (3) memory line, shown sequentially or as progressive reveals without feeling overwhelming.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Extra Cute Add-Ons Add multiple surprise layers after YES: 1. Mini compliment popup “You’re really special you know…” 2. Cute joke card “I would’ve refreshed the page until you clicked Yes 😌” 3. Memory line “Every conversation with you = saved in heart storage 💾❤️”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After entering the YES celebration, a compliment popup appears with the text “You’re really special you know…”.",
+        "A joke card is shown with the text “I would’ve refreshed the page until you clicked Yes 😌”.",
+        "A memory line appears with the text “Every conversation with you = saved in heart storage 💾❤️”.",
+        "Surprise layers do not block navigation; the user can continue to the closing screen."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement a warm Final Closing section that ends the experience with the requested sentiment and a clear finish state (optionally offering a gentle “Restart” action).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Final Closing Page 🌸",
+          "“Distance means nothing… when smiles travel this easily.” “Thank you for being you.” “Happy Valentine’s Day 💗”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Closing section includes the three lines: “Distance means nothing… when smiles travel this easily.”, “Thank you for being you.”, and “Happy Valentine’s Day 💗”.",
+        "The experience has an obvious end state; if a restart is included, it resets to the intro cleanly."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Optional enhancements (only if feasible within constraints): add a toggleable soft background instrumental music track (off by default), a gentle typewriter effect for selected lines, and one subtle “shooting stars” accent effect that doesn’t compete with hearts.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Optional Extras (If Possible) • Background romantic instrumental music • Typewriter text animation • ... • Shooting stars effect"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If implemented, music is opt-in (off by default) with a clear play/pause control and respects user interaction requirements for autoplay policies.",
+        "Typewriter effect is used sparingly (e.g., 1–3 key lines) and can be skipped by continuing.",
+        "Shooting stars effect is subtle and does not reduce text readability or performance on iPad Chrome."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Ensure the experience is fully responsive and smooth on iPad Chrome with both touch and hover support, and keep the code clean and readable within the existing project structure (no external UI/animation frameworks added).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Fully responsive",
+          "Smooth on iPad Chrome",
+          "Touch + hover support",
+          "Clean readable code",
+          "No external frameworks"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Layout adapts well to common mobile widths and tablet sizes; no horizontal scrolling is introduced by animations.",
+        "NO-button runaway behavior works on touch devices reliably.",
+        "No new third-party UI/animation frameworks are introduced beyond what the template already uses."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Add generated static images to the frontend as local assets and reference them directly from the UI (do not serve images through the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Cute romantic meme or GIF"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All required generated images are stored under frontend/public/assets/generated and used by direct URL paths.",
+        "No backend endpoints are introduced for image delivery."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend is single-actor Motoko; do not introduce additional backend services.",
+    "Do not edit files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT.",
+    "Do not add third-party authentication; use Internet Identity only if authentication becomes necessary (it is not required for this experience).",
+    "No external UI frameworks or animation libraries beyond the pre-injected React/Tailwind/Shadcn/React Query stack.",
+    "Keep the experience performant and smooth on iPad Chrome; avoid heavy effects that drop frames."
+  ],
+  "nonGoals": [
+    "Implementing third-party APIs or social integrations.",
+    "Persisting user data or storing analytics.",
+    "Building a real-time experience (no WebSockets/chat).",
+    "Adding a full photo memory gallery or countdown timer unless specifically requested after initial delivery.",
+    "Supporting multiple languages (English only for user-facing text)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Cute romantic meme-style illustration with two adorable characters and hearts (valentine-meme.dim_900x600.png)",
+      "Seamless floating heart pattern tile, soft pastel pinks/whites (hearts-pattern-tile.dim_512x512.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

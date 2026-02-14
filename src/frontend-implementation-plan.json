@@ -1,0 +1,345 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Valentine’s Day story-based interactive journey (multi-section + playful YES/NO)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a single frontend-only, sequential multi-section Valentine story journey that progresses through the required chapter-like sections before the final question.",
+      "acceptanceCriteria": [
+        "The experience contains distinct sequential sections matching: Intro, Friendship Appreciation, Distance Note, Fun Build-Up, Warning, Main Question, YES Celebration, Final Closing.",
+        "Users can progress through sections via a clear primary button per section (e.g., “Continue ➜”, “Okay one more thing…”, etc.) and/or smooth scrolling with visible progression.",
+        "The overall tone is soft, respectful, innocent, caring, light-hearted, comforting, and friendly with a subtle hidden-crush vibe (no pressuring/awkward copy)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell that renders the Valentine journey as a single self-contained experience, wires navigation between the required sequential sections, and ensures the journey is not a one-screen page (e.g., sectioned flow with progression controls)."
+        },
+        {
+          "path": "frontend/src/features/valentine/ValentineJourney.tsx",
+          "operation": "create",
+          "description": "Implement the multi-section story journey structure (Intro → Friendship Appreciation → Distance Note → Fun Build-Up → Warning → Main Question → YES Celebration → Final Closing) with a clear primary progression button per section and a lightweight progress indicator."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/StorySectionCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable section container component for chapter-like story panels; use shadcn-ui Card capability for consistent card structure and spacing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the app renders the newly created App component that hosts the full Valentine journey and that the experience loads cleanly as a single frontend experience."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add the specified English story copy (headings, emotional notes, playful micro-text) per section with consistent button labels and emoji rendering.",
+      "acceptanceCriteria": [
+        "Each section includes a cute heading, 1–3 short paragraphs/lines, and at least one playful micro-text line where specified.",
+        "Buttons match the requested labels (or extremely close variants if needed for layout) and are consistently styled.",
+        "Emoji characters (e.g., 💗🌸✨) render correctly across desktop and mobile."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/valentine/content/storyCopy.ts",
+          "operation": "create",
+          "description": "Centralize all user-facing English copy for each section (headings, 1–3 short lines, specified micro-text, and requested button labels) to keep text consistent and easy to adjust."
+        },
+        {
+          "path": "frontend/src/features/valentine/ValentineJourney.tsx",
+          "operation": "modify",
+          "description": "Wire the storyCopy content into each section’s UI (including requested headings, micro-text like “Even your ‘hmm’ replies feel premium 😌”, and buttons like “Continue ➜”) and ensure emoji are rendered as plain text in the UI."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/PrimaryActionButton.tsx",
+          "operation": "create",
+          "description": "Create a consistently styled primary button wrapper; use shadcn-ui Button capability for consistent variants/sizes across sections. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Apply the soft pink/white pastel design with gradients, cozy card layouts, rounded corners (20px+), soft shadows, and centered romantic typography.",
+      "acceptanceCriteria": [
+        "All primary content is presented in card-like containers with 20px+ border radius and soft shadows.",
+        "Background uses soft pink/white pastel gradients; no harsh contrast or aggressive neon colors.",
+        "Typography uses system-safe fonts and clear hierarchy (large headings, comfortable line-height, centered emotional text)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add Tailwind base directives (if missing) plus global theme styles for a soft pink/white pastel gradient background, comfortable typography defaults (system-safe), and reusable utility classes for 20px+ rounded card layout and soft shadow styling."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens as needed for pastel pinks, soft gradients, larger border radius defaults, and subtle shadows to support the requested Valentine design consistently across the journey."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/StorySectionCard.tsx",
+          "operation": "modify",
+          "description": "Apply the cozy card layout styling (rounded corners 20px+, soft shadow, centered text, gentle spacing) so every story section renders in the requested card format."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add polish: smooth fade transitions between sections, hover/tap scaling on buttons, soft glow accents, and a subtle continuous floating-hearts background during the story.",
+      "acceptanceCriteria": [
+        "Navigating between sections triggers a smooth fade (and/or slide+fade) transition without jarring jumps.",
+        "Primary buttons scale gently on hover (desktop) and on press (touch).",
+        "A floating hearts effect is visible behind the content across the experience and does not obscure readability."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/valentine/components/FloatingHeartsBackground.tsx",
+          "operation": "create",
+          "description": "Implement a subtle continuous floating-hearts background effect that sits behind the content and remains readable/performant (including iPad Chrome)."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/SectionTransition.tsx",
+          "operation": "create",
+          "description": "Create a lightweight transition wrapper that applies fade (and optional slight slide) animations when moving between sections, without introducing external animation libraries."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add CSS keyframes/classes for section fade transitions, soft glow accents, and gentle button hover/press scaling consistent with the requested aesthetic."
+        },
+        {
+          "path": "frontend/src/features/valentine/ValentineJourney.tsx",
+          "operation": "modify",
+          "description": "Wire FloatingHeartsBackground behind the journey and wrap section content in SectionTransition so each progression uses the smooth fade/slide+fade behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement the Main Question section with multiple clickable YES buttons and multiple NO buttons that are shown but never clickable, including required labels and subtext.",
+      "acceptanceCriteria": [
+        "The Main Question section shows the heading “Will You Be My Valentine?” and the subtext “Choose honestly… but carefully 😌”.",
+        "At least 5 distinct YES buttons and 4 distinct NO buttons are rendered with the requested emoji labels.",
+        "YES buttons are clickable and trigger the YES flow; NO buttons are visually present but never successfully clickable."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/valentine/components/MainQuestionPanel.tsx",
+          "operation": "create",
+          "description": "Build the Main Question section UI with the exact heading and subtext, render at least 5 distinct YES buttons and 4 distinct NO buttons with the requested emoji labels, and keep NO buttons present but not able to complete any negative action."
+        },
+        {
+          "path": "frontend/src/features/valentine/ValentineJourney.tsx",
+          "operation": "modify",
+          "description": "Integrate MainQuestionPanel at the correct point in the journey and wire any YES choice to enter the YES celebration flow."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/MainQuestionPanel.tsx",
+          "operation": "modify",
+          "description": "Use shadcn-ui Button capability for consistent button styling across YES/NO options while ensuring NO options do not trigger a successful click action. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Make NO buttons run away smoothly on hover and on touch, stay within viewport bounds, remain unclickable, and show the shy-helper joke text.",
+      "acceptanceCriteria": [
+        "Hovering a NO button (desktop) triggers a smooth animated reposition.",
+        "Tapping/pressing a NO button (mobile/tablet) triggers the same runaway behavior.",
+        "NO buttons stay within the visible viewport bounds (with padding) and cannot be clicked to complete any “No” action.",
+        "A visible line reads (exactly or nearly): “Don’t worry… they’re just shy 😌”."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/valentine/hooks/useRunawayNoButtons.ts",
+          "operation": "create",
+          "description": "Implement runaway positioning logic for NO buttons: random reposition on hover (mouse) and press/tap (touch), constrained to viewport bounds with padding, and never allowing a successful NO click action."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/MainQuestionPanel.tsx",
+          "operation": "modify",
+          "description": "Apply useRunawayNoButtons to all NO buttons, add the visible helper/joke line “Don’t worry… they’re just shy 😌”, and ensure the NO buttons remain unclickable while still responding to hover/touch for movement."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add smooth movement/transition styling for NO buttons (e.g., transform/position transition) to make the runaway behavior feel playful and not jarring."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create a distinct YES celebration view with intensified hearts, glow, pop animation, and a bundled meme/GIF placeholder plus the specified messages.",
+      "acceptanceCriteria": [
+        "Clicking any YES button transitions into a distinct celebration view/section (not just a small toast).",
+        "Celebration view shows the main message and includes the long-distance line and “Thank you for being part of my days.”",
+        "Hearts animation intensity is visibly increased compared to earlier chapters and a soft glow is applied behind the content.",
+        "A meme/GIF area is displayed using a bundled static asset (or a clearly labeled placeholder image if final image isn’t available yet)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/valentine/components/YesCelebrationView.tsx",
+          "operation": "create",
+          "description": "Implement a distinct full celebration section/view that shows: “Good choice ❤️ You just made me smile… a lot 😊”, “Long distance… but still close in laughter.”, and “Thank you for being part of my days.”, including a pop-in animation and background glow."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/FloatingHeartsBackground.tsx",
+          "operation": "modify",
+          "description": "Add a controllable ‘intensity’ mode so hearts are subtly floating during chapters but visibly intensified during the YES celebration (without obscuring readability)."
+        },
+        {
+          "path": "frontend/src/features/valentine/ValentineJourney.tsx",
+          "operation": "modify",
+          "description": "On any YES selection, transition into YesCelebrationView and switch the hearts background into intensified mode; ensure the celebration is a distinct section/view in the journey flow."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/YesCelebrationView.tsx",
+          "operation": "modify",
+          "description": "Reference the bundled static meme image from frontend/public/assets/generated/valentine-meme.dim_900x600.png and render it in a dedicated meme/GIF area (or label it as a placeholder if necessary)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "After YES, show surprise layers (compliment popup, joke card, memory line) progressively without blocking navigation to the closing screen.",
+      "acceptanceCriteria": [
+        "After entering the YES celebration, a compliment popup appears with the text “You’re really special you know…”.",
+        "A joke card is shown with the text “I would’ve refreshed the page until you clicked Yes 😌”.",
+        "A memory line appears with the text “Every conversation with you = saved in heart storage 💾❤️”.",
+        "Surprise layers do not block navigation; the user can continue to the closing screen."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/valentine/components/CelebrationSurprises.tsx",
+          "operation": "create",
+          "description": "Create a progressive-reveal surprise layer controller that shows: (1) compliment popup “You’re really special you know…”, (2) joke card “I would’ve refreshed the page until you clicked Yes 😌”, (3) memory line “Every conversation with you = saved in heart storage 💾❤️”, in a gentle sequence that doesn’t block continuing."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/YesCelebrationView.tsx",
+          "operation": "modify",
+          "description": "Wire CelebrationSurprises into the YES celebration view; use shadcn-ui Dialog (or similar overlay) capability for the compliment popup while ensuring it is not overly blocking and has a clear continue/dismiss action. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/YesCelebrationView.tsx",
+          "operation": "modify",
+          "description": "Add a clear primary action to proceed from celebration into the Final Closing section after the surprise layers (or allow proceeding at any time)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add the Final Closing section with the required lines, an obvious end state, and an optional Restart that resets cleanly to the intro.",
+      "acceptanceCriteria": [
+        "Closing section includes the three lines: “Distance means nothing… when smiles travel this easily.”, “Thank you for being you.”, and “Happy Valentine’s Day 💗”.",
+        "The experience has an obvious end state; if a restart is included, it resets to the intro cleanly."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/valentine/components/FinalClosingView.tsx",
+          "operation": "create",
+          "description": "Create the closing section that displays exactly the requested three lines and presents a clear finish state."
+        },
+        {
+          "path": "frontend/src/features/valentine/ValentineJourney.tsx",
+          "operation": "modify",
+          "description": "Add FinalClosingView as the final step in the journey, wire navigation into it from the celebration flow, and implement an optional Restart action that resets the journey state back to the intro cleanly."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/FinalClosingView.tsx",
+          "operation": "modify",
+          "description": "Use shadcn-ui Button capability for the optional Restart action with consistent styling. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Optional enhancements: opt-in background music (off by default), sparing typewriter effect for key lines, and a subtle shooting stars accent that doesn’t compete with hearts.",
+      "acceptanceCriteria": [
+        "If implemented, music is opt-in (off by default) with a clear play/pause control and respects user interaction requirements for autoplay policies.",
+        "Typewriter effect is used sparingly (e.g., 1–3 key lines) and can be skipped by continuing.",
+        "Shooting stars effect is subtle and does not reduce text readability or performance on iPad Chrome."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/valentine/hooks/useAudioToggle.ts",
+          "operation": "create",
+          "description": "(Optional) Add an opt-in audio controller hook that only starts playback after explicit user interaction, provides play/pause, and defaults to off to satisfy autoplay policies."
+        },
+        {
+          "path": "frontend/src/features/valentine/hooks/useTypewriter.ts",
+          "operation": "create",
+          "description": "(Optional) Implement a light typewriter effect hook for 1–3 key lines with a way to skip by continuing/advancing sections (no blocking)."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/ShootingStarsAccent.tsx",
+          "operation": "create",
+          "description": "(Optional) Add a subtle shooting stars accent layer that is visually subordinate to the hearts and stays performance-friendly (especially on iPad Chrome)."
+        },
+        {
+          "path": "frontend/src/features/valentine/ValentineJourney.tsx",
+          "operation": "modify",
+          "description": "(Optional) Wire the audio toggle control (off by default), apply typewriter effect sparingly to selected lines, and mount ShootingStarsAccent in a low-intensity mode behind content without hurting readability."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Ensure responsiveness and smooth performance on iPad Chrome, including touch + hover support, clean readable code, and no new external UI/animation frameworks.",
+      "acceptanceCriteria": [
+        "Layout adapts well to common mobile widths and tablet sizes; no horizontal scrolling is introduced by animations.",
+        "NO-button runaway behavior works on touch devices reliably.",
+        "No new third-party UI/animation frameworks are introduced beyond what the template already uses."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/valentine/hooks/usePrefersReducedMotion.ts",
+          "operation": "create",
+          "description": "Add a small hook to respect reduced-motion preferences and to conditionally tone down heavier animations (hearts intensity, transitions) for performance/accessibility."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/FloatingHeartsBackground.tsx",
+          "operation": "modify",
+          "description": "Optimize the floating hearts effect for responsiveness/performance (limit particle count, throttle/avoid layout thrash), ensure it never forces horizontal scrolling, and support both touch and hover environments."
+        },
+        {
+          "path": "frontend/src/features/valentine/hooks/useRunawayNoButtons.ts",
+          "operation": "modify",
+          "description": "Harden the runaway behavior for touch + hover (pointer events), ensure bounds calculations are robust on iPad Chrome, and prevent any layout overflow causing horizontal scrolling."
+        },
+        {
+          "path": "frontend/src/features/valentine/ValentineJourney.tsx",
+          "operation": "modify",
+          "description": "Keep the journey code clean and readable (small components/hooks), ensure mobile/tablet layout adjustments (stacking, spacing) behave well, and avoid introducing any new third-party UI/animation libraries."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add required generated images as local frontend assets under public/ and reference them directly from the UI.",
+      "acceptanceCriteria": [
+        "All required generated images are stored under frontend/public/assets/generated and used by direct URL paths.",
+        "No backend endpoints are introduced for image delivery."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/valentine-meme.dim_900x600.png",
+          "operation": "create",
+          "description": "Add the generated static image asset (Cute romantic meme-style illustration with two adorable characters and hearts) as a local file so it can be referenced directly by the UI."
+        },
+        {
+          "path": "frontend/public/assets/generated/hearts-pattern-tile.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated seamless floating heart pattern tile asset as a local file so it can be referenced directly by the UI for subtle background texture if desired."
+        },
+        {
+          "path": "frontend/src/features/valentine/components/FloatingHeartsBackground.tsx",
+          "operation": "modify",
+          "description": "Optionally incorporate the local tile image frontend/public/assets/generated/hearts-pattern-tile.dim_512x512.png as a subtle background texture layer behind the animated hearts (keeping readability and performance)."
+        }
+      ]
+    }
+  ]
+}
